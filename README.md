@@ -2,11 +2,12 @@
 
 SuniO ("Say It. Sunio Reminds You When It Matters.") is a full-stack, voice-first personal assistant and life ledger built with React, TypeScript, Express, WebSockets, and SQLite. Users can speak naturally in English, Hindi, Hinglish, Bengali, Telugu, or Kannada—or type commands and upload receipts, shopping lists, or notices (PDF/JPG/PNG/WEBP)—to capture expenses, reminders, grocery items, money lent/repaid, and thoughts with a review-and-confirm workflow before saving.
 
-## Hackathon Submission Artifacts
+## Hackathon Submission
 
-- **Video Walkthrough (YouTube):** `PENDING — Replace with public YouTube URL once recorded and uploaded`
-- **Idea Deck:** [`docs/Sunio_Idea_Deck.pptx`](./docs/Sunio_Idea_Deck.pptx) (editable PowerPoint) | [`docs/Sunio_Idea_Deck.pdf`](./docs/Sunio_Idea_Deck.pdf) (PDF export)
-- **Live Deployment:** `https://sunio-voice-first-agent.vercel.app/`
+- **YouTube Product Walkthrough:** https://youtu.be/dGLScCdCPnI
+- **Pitch Deck:** [`Team SuniO Pitch Deck.pdf`](./Team%20SuniO%20Pitch%20Deck.pdf)
+- **Deployed Application:** https://sunio-voice-first-agent.vercel.app/
+- **Public GitHub Repository:** https://github.com/rajeyo316/SuniO
 
 ---
 
