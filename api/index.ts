@@ -1,6 +1,21 @@
 import 'dotenv/config';
+import type { Express } from 'express';
 import type { IncomingMessage, ServerResponse } from 'http';
-import { createApp } from '../dist-server/server.mjs';
+
+interface ServerBundleModule {
+  createApp: () => Promise<Express>;
+}
+
+const SERVER_BUNDLE_SPECIFIER: string = '../dist-server/server.mjs';
+let serverBundlePromise: Promise<ServerBundleModule> | null = null;
+
+async function getServerApp(): Promise<Express> {
+  if (!serverBundlePromise) {
+    serverBundlePromise = import(SERVER_BUNDLE_SPECIFIER) as Promise<ServerBundleModule>;
+  }
+  const { createApp } = await serverBundlePromise;
+  return createApp();
+}
 
 function normalizeVercelApiUrl(req: IncomingMessage): void {
   const rawUrl = req.url || '/api/health';
@@ -37,7 +52,7 @@ export default async function handler(
 ): Promise<void> {
   try {
     normalizeVercelApiUrl(req);
-    const app = await createApp();
+    const app = await getServerApp();
 
     await new Promise<void>((resolve, reject) => {
       let settled = false;

@@ -1,0 +1,59 @@
+services:
+  sunio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      SUNIO_DB_PATH: /app/data/sunio.db
+      SUNIO_KNOWLEDGE_DB_PATH: /app/data/sunio_intent_knowledge_v2.db
+      # Optional AI, Voice, Push, WhatsApp, and Serverless KV credentials.
+      # The container boots and serves the app cleanly even when these are unset.
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GOOGLE_GEMINI_API_KEY: ${GOOGLE_GEMINI_API_KEY:-}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_AGENT_ID: ${ELEVENLABS_AGENT_ID:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
+      SUNIO_INTENT_MODEL: ${SUNIO_INTENT_MODEL:-}
+      SUNIO_DOCUMENT_MODEL: ${SUNIO_DOCUMENT_MODEL:-}
+      SUNIO_TRANSCRIBE_MODEL: ${SUNIO_TRANSCRIBE_MODEL:-}
+      SUNIO_TRANSCRIBE_LIVE_MODEL: ${SUNIO_TRANSCRIBE_LIVE_MODEL:-}
+      SUNIO_LIVE_MODEL: ${SUNIO_LIVE_MODEL:-}
+      SUNIO_LIVE_PROVIDER: ${SUNIO_LIVE_PROVIDER:-}
+      SUNIO_MAX_UPLOAD_FILES: ${SUNIO_MAX_UPLOAD_FILES:-}
+      SUNIO_MAX_UPLOAD_MB: ${SUNIO_MAX_UPLOAD_MB:-}
+      SUNIO_STATE_SECRET: ${SUNIO_STATE_SECRET:-}
+      CRON_SECRET: ${CRON_SECRET:-}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
+      VAPID_SUBJECT: ${VAPID_SUBJECT:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      WHATSAPP_ACCESS_TOKEN: ${WHATSAPP_ACCESS_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_APP_SECRET: ${WHATSAPP_APP_SECRET:-}
+      KV_REST_API_URL: ${KV_REST_API_URL:-}
+      KV_REST_API_TOKEN: ${KV_REST_API_TOKEN:-}
+      UPSTASH_REDIS_REST_URL: ${UPSTASH_REDIS_REST_URL:-}
+      UPSTASH_REDIS_REST_TOKEN: ${UPSTASH_REDIS_REST_TOKEN:-}
+    volumes:
+      - sunio_data:/app/data
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:' + (process.env.PORT || 3000) + '/api/health').then((r) => { if (!r.ok) process.exit(1); }).catch(() => process.exit(1))"
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3
+
+volumes:
+  sunio_data:
