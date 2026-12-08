@@ -204,6 +204,13 @@ All secrets remain strictly server-side; the frontend checks readiness via `/api
 
 ---
 
+## Contributors
+
+- **Rajeyo Haldar** — Co-Founder
+- **Shivangi Sharma** — Co-Founder
+
+---
+
 ## Known Limitations
 
 - **AI/Voice Features Require Credentials:** Without `GEMINI_API_KEY`, Gemini transcription, LLM intent extraction, Live Talk, and PDF/image document analysis return configuration errors (`503`), falling back to the deterministic text parser only for supported local patterns. ElevenLabs Speak with Agent requires both `ELEVENLABS_API_KEY` and `ELEVENLABS_AGENT_ID`.
